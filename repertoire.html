@@ -6,7 +6,8 @@
   <link href="./dist/output.css" rel="stylesheet">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Inter:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link href="holiday.css" rel="stylesheet">
   
   <title>CTcellos.com - Repertoire</title>
   
@@ -15,9 +16,11 @@
     .font-sans-clean { font-family: 'Inter', sans-serif; }
   </style>
 </head>
-<body class="bg-stone-100 text-stone-800 font-sans-clean antialiased">
+<body class="holiday-light bg-stone-100 text-stone-800 font-sans-clean antialiased" data-snow="148,163,184">
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="lights" role="group" aria-label="Christmas lights you can play"></div>
 
-  <div class="max-w-4xl mx-auto px-6 py-16 space-y-16">
+  <div class="max-w-4xl mx-auto px-6 pt-6 pb-16 space-y-16" style="position:relative;z-index:2">
     
     <header class="text-center space-y-2 pb-8 border-b border-stone-200">
       <span class="font-serif-elegant text-4xl font-medium tracking-wide uppercase text-stone-900 block">CTCellos</span>
@@ -27,6 +30,9 @@
         <ul class="flex justify-center space-x-8 text-xs font-medium tracking-widest uppercase">
           <li>
             <a href="index.html" class="text-stone-400 hover:text-stone-700 transition-colors">Home</a>
+          </li>
+          <li>
+            <a href="index.html#setlist" class="text-red-700 hover:text-red-900 transition-colors">Christmas Setlist</a>
           </li>
           <li>
             <a href="repertoire.html" class="text-stone-900 border-b border-stone-900 pb-1 transition-colors">Repertoire</a>
@@ -44,6 +50,11 @@
         We offer a vast selection of music tailored to bring the perfect ambiance to your wedding, cocktail hour, or special event. Additional pieces can be requested upon booking, and we will do our best to accommodate. Listed below are examples of our duet repertoire. 
       </p>
     </section>
+
+    <a class="xmas-banner" href="index.html#setlist">
+      <span><strong>🎄 Booking holiday events!</strong><br><span style="color:#d9d2c3;font-size:14px">30+ Christmas songs, from Silent Night to All I Want for Christmas Is You.</span></span>
+      <span class="go">See the Christmas setlist →</span>
+    </a>
 
     <div class="space-y-12">
       
@@ -136,7 +147,7 @@
             <span class="text-stone-400 italic">John Williams</span>
           </div>
           <div class="flex justify-between border-b border-stone-200/50 pb-1">
-            <span class="font-medium text-stone-800">Assorted Christmas Carols</span>
+            <a href="index.html#setlist" class="font-medium text-red-700 hover:underline">Christmas Setlist (30+ songs) →</a>
             <span class="text-stone-400 italic">Duet Arrangements</span>
           </div>
           <div class="flex justify-between border-b border-stone-200/50 pb-1">
@@ -172,5 +183,6 @@
     &copy; 2026 CTCellos.com. All rights reserved.
   </footer>
 
+  <script src="holiday.js"></script>
 </body>
 </html>

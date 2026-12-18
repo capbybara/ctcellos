@@ -3,97 +3,219 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link href="./dist/output.css" rel="stylesheet">
+  <title>CTCellos.com</title>
+  <meta name="description" content="CTCellos — a cello duo from West Hartford, Connecticut, now booking Christmas parties, tree lightings, church services and holiday events.">
+  <meta name="theme-color" content="#0b2419">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-  
-  <title>CTcellos.com</title>
-  
-  <style>
-    .font-serif-elegant { font-family: 'Cormorant Garamond', serif; }
-    .font-sans-clean { font-family: 'Inter', sans-serif; }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Great+Vibes&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="holiday.css" rel="stylesheet">
 </head>
-<body class="bg-stone-100 text-stone-800 font-sans-clean antialiased">
+<body class="holiday">
+  <canvas id="snow" aria-hidden="true"></canvas>
 
-  <div class="max-w-4xl mx-auto px-6 py-16 space-y-20">
-    
-    <header class="text-center space-y-2 pb-8 border-b border-stone-200">
-      <span class="font-serif-elegant text-4xl font-medium tracking-wide uppercase text-stone-900 block">CTCellos</span>
-      <span class="text-xs tracking-widest text-stone-400 uppercase font-medium block">The Cello Duo for Any Occasion</span>
-      
-      <nav class="pt-6">
-        <ul class="flex justify-center space-x-8 text-xs font-medium tracking-widest uppercase">
-          <li>
-            <a href="index.html" class="text-stone-900 border-b border-stone-900 pb-1 transition-colors">Home</a>
-          </li>
-          <li>
-            <a href="repertoire.html" class="text-stone-400 hover:text-stone-700 transition-colors">Repertoire</a>
-          </li>
-          <!-- <li>
-            <a href="gallery.html" class="text-stone-400 hover:text-stone-700 transition-colors">Gallery</a>
-          </li> -->
+  <div class="lights" role="group" aria-label="Christmas lights you can play"></div>
+
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="index.html">CT<span>Cellos</span></a>
+      <nav aria-label="Main">
+        <ul class="nav">
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="#setlist">Christmas Setlist</a></li>
+          <li><a href="repertoire.html">Repertoire</a></li>
+          <li><a href="#book">Book Us</a></li>
         </ul>
       </nav>
+      <button class="snow-toggle" type="button" aria-pressed="true">❄ Snow: on</button>
     </header>
 
-    <section class="grid grid-cols-1 sm:grid-cols-2 gap-8 text-center max-w-2xl mx-auto">
-      <div class="space-y-1">
-        <span class="block text-xs font-semibold text-stone-400 uppercase tracking-widest">Inquiries</span>
-        <a href="mailto:ConnecticutCellos@gmail.com" class="text-stone-700 hover:text-amber-700 transition-colors duration-200 font-medium block break-all">
-          ConnecticutCellos@gmail.com 
-        </a>
-        <a href="tel:+19592820291" class="text-stone-700 hover:text-amber-700 transition-colors duration-200 font-medium block">
-          (959) 282-0291
-        </a>
+    <section class="hero">
+      <div class="ornaments" aria-hidden="false">
+        <button class="ornament" type="button" aria-label="Ornament" style="left:4%;height:120px;--oc:#c0313a;--s:54px;--sw:5.5s;--a:5deg"><span class="ball"></span></button>
+        <button class="ornament hide-sm" type="button" aria-label="Ornament" style="left:13%;height:60px;--oc:#e2b85c;--s:34px;--sw:4.2s;--a:7deg"><span class="ball"></span></button>
+        <button class="ornament hide-sm" type="button" aria-label="Ornament" style="left:86%;height:70px;--oc:#2f8f5b;--s:38px;--sw:4.8s;--a:6deg"><span class="ball"></span></button>
+        <button class="ornament" type="button" aria-label="Ornament" style="left:95%;height:130px;--oc:#e2b85c;--s:50px;--sw:6s;--a:4deg"><span class="ball"></span></button>
       </div>
-      
-      <div class="space-y-1 sm:border-l sm:border-stone-200">
-        <span class="block text-xs font-semibold text-stone-400 uppercase tracking-widest">Based in</span>
-        <span class="text-stone-700 font-medium block">West Hartford, Connecticut</span>
+
+      <span class="eyebrow"><span class="dot"></span>Now booking the holiday season</span>
+      <h1>CTCellos</h1>
+      <p class="lede">Two cellos, a sleigh-load of carols, and every holiday hit you can hum. We'll make your party, tree lighting or service sound like Christmas.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#book">Book a holiday gig</a>
+        <a class="btn btn-ghost" href="#setlist">See the Christmas setlist</a>
+      </div>
+
+      <div>
+        <div class="countdown" data-countdown aria-label="Countdown to Christmas">
+          <div class="unit"><span class="num" data-u="d">–</span><span class="lbl">Days</span></div>
+          <div class="unit"><span class="num" data-u="h">–</span><span class="lbl">Hours</span></div>
+          <div class="unit"><span class="num" data-u="m">–</span><span class="lbl">Min</span></div>
+          <div class="unit"><span class="num" data-u="s">–</span><span class="lbl">Sec</span></div>
+        </div>
+        <p class="countdown-caption">until Christmas · holiday dates are filling up</p>
+      </div>
+    </section>
+  </div>
+
+  <div class="marquee" aria-label="Events we play">
+    <div class="marquee-track">
+      <span>Holiday parties</span><span>Tree lightings</span><span>Christmas Eve services</span><span>Office parties</span><span>Winter weddings</span><span>Holiday markets</span><span>Family gatherings</span><span>New Year's Eve</span>
+      <span aria-hidden="true">Holiday parties</span><span aria-hidden="true">Tree lightings</span><span aria-hidden="true">Christmas Eve services</span><span aria-hidden="true">Office parties</span><span aria-hidden="true">Winter weddings</span><span aria-hidden="true">Holiday markets</span><span aria-hidden="true">Family gatherings</span><span aria-hidden="true">New Year's Eve</span>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <!-- ================= Setlist ================= -->
+    <section class="block" id="setlist">
+      <div class="section-head reveal">
+        <span class="kicker">The Christmas setlist</span>
+        <h2>Pick your <em>favorites</em></h2>
+        <p>Tap any song to add it to your wish list, then send it to us with your booking request. Don't see a carol you love? Just ask.</p>
+      </div>
+
+      <div class="filters reveal" role="group" aria-label="Filter songs">
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="chip" type="button" data-filter="carol" aria-pressed="false">Classic carols</button>
+        <button class="chip" type="button" data-filter="pop" aria-pressed="false">Holiday hits</button>
+        <button class="chip" type="button" data-filter="film" aria-pressed="false">Film &amp; ballet</button>
+      </div>
+
+      <div class="songs reveal">
+        <!-- Holiday hits -->
+        <button type="button" class="song" data-cat="pop" data-title="All I Want for Christmas Is You"><span><span class="t">All I Want for Christmas Is You</span></span><span class="c">Mariah Carey</span></button>
+        <button type="button" class="song" data-cat="pop" data-title="Last Christmas"><span><span class="t">Last Christmas</span></span><span class="c">George Michael</span></button>
+        <button type="button" class="song" data-cat="pop" data-title="Rockin' Around the Christmas Tree"><span><span class="t">Rockin' Around the Christmas Tree</span></span><span class="c">Johnny Marks</span></button>
+        <button type="button" class="song" data-cat="pop" data-title="It's the Most Wonderful Time of the Year"><span><span class="t">It's the Most Wonderful Time of the Year</span></span><span class="c">Andy Williams</span></button>
+        <button type="button" class="song" data-cat="pop" data-title="Jingle Bell Rock"><span><span class="t">Jingle Bell Rock</span></span><span class="c">Joe Beal &amp; Jim Boothe</span></button>
+        <button type="button" class="song" data-cat="pop" data-title="Feliz Navidad"><span><span class="t">Feliz Navidad</span></span><span class="c">José Feliciano</span></button>
+        <button type="button" class="song" data-cat="pop" data-title="It's Beginning to Look a Lot Like Christmas"><span><span class="t">It's Beginning to Look a Lot Like Christmas</span></span><span class="c">Meredith Willson</span></button>
+        <button type="button" class="song" data-cat="pop" data-title="Let It Snow! Let It Snow! Let It Snow!"><span><span class="t">Let It Snow!</span></span><span class="c">Jule Styne</span></button>
+        <button type="button" class="song" data-cat="pop" data-title="Sleigh Ride"><span><span class="t">Sleigh Ride</span></span><span class="c">Leroy Anderson</span></button>
+        <button type="button" class="song" data-cat="pop" data-title="White Christmas"><span><span class="t">White Christmas</span></span><span class="c">Irving Berlin</span></button>
+        <button type="button" class="song" data-cat="pop" data-title="Rudolph the Red-Nosed Reindeer"><span><span class="t">Rudolph the Red-Nosed Reindeer</span></span><span class="c">Johnny Marks</span></button>
+        <button type="button" class="song" data-cat="pop" data-title="Santa Claus Is Coming to Town"><span><span class="t">Santa Claus Is Coming to Town</span></span><span class="c">J. Fred Coots</span></button>
+        <button type="button" class="song" data-cat="pop" data-title="Underneath the Tree"><span><span class="t">Underneath the Tree</span></span><span class="c">Kelly Clarkson</span></button>
+        <button type="button" class="song" data-cat="pop" data-title="Happy Xmas (War Is Over)"><span><span class="t">Happy Xmas (War Is Over)</span></span><span class="c">John Lennon &amp; Yoko Ono</span></button>
+
+        <!-- Film & ballet -->
+        <button type="button" class="song" data-cat="film" data-title="Carol of the Bells"><span><span class="t">Carol of the Bells</span></span><span class="c">Leontovych · Home Alone version</span></button>
+        <button type="button" class="song" data-cat="film" data-title="The Polar Express"><span><span class="t">The Polar Express</span></span><span class="c">Alan Silvestri</span></button>
+        <button type="button" class="song" data-cat="film" data-title="Dance of the Sugar Plum Fairy"><span><span class="t">Dance of the Sugar Plum Fairy</span></span><span class="c">P. I. Tchaikovsky · The Nutcracker</span></button>
+
+        <!-- Classic carols -->
+        <button type="button" class="song" data-cat="carol" data-title="Silent Night"><span><span class="t">Silent Night</span></span><span class="c">Franz Xaver Gruber</span></button>
+        <button type="button" class="song" data-cat="carol" data-title="Joy to the World"><span><span class="t">Joy to the World</span></span><span class="c">G. F. Handel</span></button>
+        <button type="button" class="song" data-cat="carol" data-title="O Come, All Ye Faithful (Adeste Fideles)"><span><span class="t">O Come, All Ye Faithful</span></span><span class="c">Adeste Fideles · J. F. Wade</span></button>
+        <button type="button" class="song" data-cat="carol" data-title="Deck the Halls"><span><span class="t">Deck the Halls</span></span><span class="c">Traditional Welsh</span></button>
+        <button type="button" class="song" data-cat="carol" data-title="Jingle Bells"><span><span class="t">Jingle Bells</span></span><span class="c">James Lord Pierpont</span></button>
+        <button type="button" class="song" data-cat="carol" data-title="We Wish You a Merry Christmas"><span><span class="t">We Wish You a Merry Christmas</span></span><span class="c">Traditional English</span></button>
+        <button type="button" class="song" data-cat="carol" data-title="El Noi de la Mare"><span><span class="t">El Noi de la Mare</span></span><span class="c">Traditional Catalan</span></button>
+        <button type="button" class="song" data-cat="carol" data-title="O Holy Night"><span><span class="t">O Holy Night</span></span><span class="c">Adolphe Adam</span></button>
+        <button type="button" class="song" data-cat="carol" data-title="Hark! The Herald Angels Sing"><span><span class="t">Hark! The Herald Angels Sing</span></span><span class="c">Felix Mendelssohn</span></button>
+        <button type="button" class="song" data-cat="carol" data-title="God Rest Ye Merry, Gentlemen"><span><span class="t">God Rest Ye Merry, Gentlemen</span></span><span class="c">Traditional English</span></button>
+        <button type="button" class="song" data-cat="carol" data-title="What Child Is This?"><span><span class="t">What Child Is This?</span></span><span class="c">Greensleeves · Traditional</span></button>
+        <button type="button" class="song" data-cat="carol" data-title="The First Noel"><span><span class="t">The First Noel</span></span><span class="c">Traditional English</span></button>
+        <button type="button" class="song" data-cat="carol" data-title="O Christmas Tree"><span><span class="t">O Christmas Tree</span></span><span class="c">Traditional German</span></button>
+        <button type="button" class="song" data-cat="carol" data-title="Jesu, Joy of Man's Desiring"><span><span class="t">Jesu, Joy of Man's Desiring</span></span><span class="c">J. S. Bach</span></button>
+      </div>
+
+      <div class="setlist-actions reveal">
+        <button class="btn btn-gold" type="button" data-surprise>🎁 Surprise me</button>
+        <a class="btn btn-ghost" href="repertoire.html">Full year-round repertoire →</a>
+      </div>
+      <p class="setlist-note">Plus more traditional carols and requests. Ask about a song for your first dance or a family favorite.</p>
+    </section>
+
+    <!-- ================= About ================= -->
+    <section class="block" id="about">
+      <div class="about">
+        <div class="reveal">
+          <span class="kicker">Meet the duo</span>
+          <h2>Tim &amp; Charles</h2>
+          <p>We are two cellists with a combined 30+ years of experience playing, studying, and performing cello. We're both college students in Connecticut and have been playing together for over 10 years. We've performed at weddings, university events, private parties and more, and we bring passion and professionalism to every performance.</p>
+          <p>This season we're bringing warm, festive cello music to your holiday gathering: background music for a cocktail hour, a sing-along around the tree, or a candlelit carol on Christmas Eve.</p>
+          <div class="stats">
+            <div class="stat"><b>30+</b><span>Years combined</span></div>
+            <div class="stat"><b>10+</b><span>Years as a duo</span></div>
+            <div class="stat"><b>30+</b><span>Holiday songs</span></div>
+          </div>
+        </div>
+        <figure class="photo reveal">
+          <svg class="bow" viewBox="0 0 120 70" aria-hidden="true">
+            <path d="M60 34 C40 6, 6 4, 10 30 C13 48, 40 44, 60 34Z" fill="#c0313a"/>
+            <path d="M60 34 C80 6, 114 4, 110 30 C107 48, 80 44, 60 34Z" fill="#c0313a"/>
+            <path d="M54 36 L40 66 L50 62 L56 68 L60 40Z" fill="#a52833"/>
+            <path d="M66 36 L80 66 L70 62 L64 68 L60 40Z" fill="#a52833"/>
+            <circle cx="60" cy="34" r="9" fill="#8e1f2a"/>
+            <path d="M20 26 C26 16, 42 16, 52 28" stroke="#e46a72" stroke-width="3" fill="none" stroke-linecap="round"/>
+          </svg>
+          <img src="src/IMG_2190.png" alt="Tim and Charles with their cellos">
+          <figcaption>Tim &amp; Charles</figcaption>
+        </figure>
+      </div>
+
+      <div class="playcard reveal">
+        <div>
+          <h3>Psst… the lights are playable 🎶</h3>
+          <p>Tap the Christmas lights at the top of the page to play notes, or let them play a tune for you.</p>
+        </div>
+        <button class="btn btn-gold" type="button" data-play-tune>▶ Play Jingle Bells</button>
       </div>
     </section>
 
-    <section class="grid grid-cols-1 md:grid-cols-5 gap-12 items-center pt-4">
-      <div class="space-y-4 md:col-span-3">
-        <h2 class="font-serif-elegant text-3xl italic text-stone-900">About Us</h2>
-        <p class="text-stone-600 leading-relaxed text-lg font-DM-sans bold">
-          We are two cellists who have a combined 30+ years of experience playing, studying, and performing cello. Currently, we are both college students in Connecticut. We have been playing together for over 10 years, and we have performed at a wide variety of events, including weddings, university events, and private parties. We bring passion and professionalism to every performance. Please get in touch to book us for any event! 
-        </p>
-        
-      </div>
-      <div class="flex justify-center md:col-span-2">
-        <div class="p-2 border border-stone-200 bg-white shadow-md rounded-sm tracking-wide">
-          <img id="profile-pic" src="src/IMG_2190.png" alt="Tim and Charles" 
-               class="filter  hover:grayscale transition-all duration-500 object-cover w-full max-w-xs aspect-[3/4]"
-          />
+    <!-- ================= Booking ================= -->
+    <section class="block" id="book">
+      <div class="book reveal">
+        <span class="kicker">Book CTCellos</span>
+        <h2>Let's make your party sound like Christmas</h2>
+        <p>Tell us your date, venue and a few favorite songs. We'll get back to you quickly. Holiday weekends go fast!</p>
+
+        <div class="contact-grid">
+          <a class="contact-card" href="mailto:ConnecticutCellos@gmail.com?subject=Holiday%20booking%20request"><span class="lbl">Email</span><span class="val">ConnecticutCellos@gmail.com</span></a>
+          <a class="contact-card" href="tel:+19592820291"><span class="lbl">Call or text</span><span class="val">(959) 282-0291</span></a>
+          <div class="contact-card"><span class="lbl">Based in</span><span class="val">West Hartford, Connecticut</span></div>
+        </div>
+
+        <div class="calendar-slot no-puff">
+          <link href="https://calendar.google.com/calendar/scheduling-button-script.css" rel="stylesheet">
+          <script src="https://calendar.google.com/calendar/scheduling-button-script.js" async></script>
+          <script>
+          (function() {
+            var target = document.currentScript;
+            window.addEventListener('load', function() {
+              calendar.schedulingButton.load({
+                url: 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ3OoEwRiOuZs7exOWD8ZnwWEhVuf1v8UhTf0tQwu7NI2dfZKALmw6AtkY3rOtcxXM6w7p6lLLsS?gv=true',
+                color: '#C0313A',
+                label: 'Pick a time to chat with us',
+                target,
+              });
+            });
+          })();
+          </script>
         </div>
       </div>
     </section>
-
-    <section class="text-center hover:bg-blue-200 transition-colors duration-300 rounded-md py-8">
-          <link  href="https://calendar.google.com/calendar/scheduling-button-script.css" rel="stylesheet">
-      <script src="https://calendar.google.com/calendar/scheduling-button-script.js" async></script>
-      <script>
-      (function() {
-        var target = document.currentScript;
-        window.addEventListener('load', function() {
-          calendar.schedulingButton.load({
-            url: 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ3OoEwRiOuZs7exOWD8ZnwWEhVuf1v8UhTf0tQwu7NI2dfZKALmw6AtkY3rOtcxXM6w7p6lLLsS?gv=true',
-            color: '#039BE5',
-            label: 'Click here to book us!',
-            target,
-          });
-        });
-      })();
-      </script>
-      </section>
   </div>
 
-  <footer class="text-center text-stone-400 text-xs tracking-wider uppercase py-12 border-t border-stone-200">
-    &copy; 2026 CTCellos.com. All rights reserved.
+  <div class="ground" aria-hidden="true">
+    <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
+      <path d="M0 50 C120 20 260 70 420 44 C580 18 700 64 860 42 C1020 20 1160 66 1300 40 C1370 28 1420 36 1440 40 V90 H0Z" fill="rgba(251,245,234,.10)"/>
+      <path d="M0 64 C160 40 300 84 480 60 C660 36 780 80 960 58 C1140 36 1280 78 1440 56 V90 H0Z" fill="rgba(251,245,234,.16)"/>
+    </svg>
+  </div>
+
+  <footer class="site">
+    <span class="script">Happy Holidays</span>
+    &copy; 2026 CTCellos.com · West Hartford, CT
   </footer>
 
+  <div class="tray no-puff" role="region" aria-label="Your song wish list" aria-live="polite">
+    <span class="tray-text">🎄 <b data-n>0 songs</b> on your wish list</span>
+    <button class="clear" type="button">Clear</button>
+    <a class="btn btn-primary" data-send href="mailto:ConnecticutCellos@gmail.com">Send to us</a>
+  </div>
+
+  <script src="holiday.js"></script>
 </body>
 </html>
