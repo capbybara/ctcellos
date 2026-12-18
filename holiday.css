@@ -281,7 +281,7 @@ section.block { padding: 96px 0 0; }
   transition: transform .5s;
 }
 .photo:hover { transform: rotate(-1deg) scale(1.02); }
-.photo img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+.photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; }
 .photo figcaption { position: absolute; left: 0; right: 0; bottom: 12px; text-align: center; font-family: var(--script); color: var(--berry-deep); font-size: 30px; }
 .photo .bow { position: absolute; top: -26px; left: 50%; transform: translateX(-50%); width: 92px; filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .4)); }
 .stats { display: flex; gap: 30px; margin-top: 26px; flex-wrap: wrap; }
